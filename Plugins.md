@@ -17,27 +17,27 @@ Below is a table of the names and descriptions of the default plugins, which can
 | enigma                     | Adds support for viewing and sending PGP signed/encrypted mail         |
 | example_addressbook        | Sample plugin that implements a hard-coded list of contacts            |
 | filesystem_attachments     | Adds basic, filesystem-based temporary attachment handling             |
-| help                       ||
-| hide_blockquote            | Add possibility to hide long blocks of cited text in messages |
-| http_authentication        ||
-| identicon                  ||
-| identity_select            ||
-| jqueryui                   ||
-| krb_authentication         ||
+| help                       | Add help taskbar button / link to docs                                 |
+| hide_blockquote            | Add possibility to hide long blocks of cited text in messages          |
+| http_authentication        | Make use of an existing HTTP authentication and perform login with the existing user credentials |
+| identicon                  | Display unique github-like identification icons for contacts/addresses that do not have a photo image |
+| identity_select            | Identity selection based on additional message headers                 |
+| jqueryui                   | Provide the jQuery UI library with according themes                    |
+| krb_authentication         | Kerberos authentication. Login with existing user credentials          |
 | [managesieve](Plugin-managesieve) | Allows to manage Sieve filters in a visual UI using the managesieve protocol |
 | [markasjunk](/roundcube/roundcubemail/tree/master/plugins/markasjunk) | Adds "mark as (not) spam" buttons to the message menu |
-| new_user_dialog            ||
-| new_user_identity          ||
+| new_user_dialog            | Present identities settings dialog to new users                        |
+| new_user_identity          | Populates a new user's default identity from LDAP on their first visit  |
 | newmail_notifier           | Plays a sound or shows desktop notifications when new messages arrive |
 | [password](/roundcube/roundcubemail/tree/master/plugins/password) | Change user password using many via Settings using many methods (drivers) |
-| redundant_attachments      ||
-| show_additional_headers    ||
-| squirrelmail_usercopy      ||
-| subscriptions_option       ||
-| userinfo                   ||
+| redundant_attachments      | Provides a redundant storage (database/memcache/redis) for temporary uploaded attachment files |
+| show_additional_headers    | Fetch additional headers and display them in the message view |
+| squirrelmail_usercopy      | Copy a new users identities and contacts from a nearby Squirrelmail installation |
+| subscriptions_option       | Enable or disable the use of imap subscriptions per-user or globally |
+| userinfo                   | Adds a tab to settings to display information about the current user |
 | vcard_attachments          | Detects VCard attachments and show a button to add them to address book |
-| virtuser_file              ||
-| virtuser_query             ||
+| virtuser_file              | File based User-to-Email and Email-to-User lookup |
+| virtuser_query             | DB based User-to-Email and Email-to-User lookup |
 | [zipdownload](/roundcube/roundcubemail/tree/master/plugins/zipdownload) | Download all attachments of a message or a selection of messages as Zip archive |
 
 ## Activating Plugins
