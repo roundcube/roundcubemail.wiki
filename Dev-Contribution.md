@@ -13,7 +13,7 @@ Everybody who __seriously__ considers joining the project team is asked to drop 
 
 ## Translation
 
-We have moved our translations to Transifex where you can contribute and help to keep the translations up-to-date. Go to [transifex.com](https://www.transifex.com/projects/p/roundcube-webmail/) and register yourself as a Transifex user. In order to start translating, you have to become a member of the translation team for your language. To do so, choose your language from the list and then click "Join team" on the upper right part of the overview page. Your request will be proceeded as fast as possible.
+We have moved our translations to Transifex where you can contribute and help to keep the translations up-to-date. Go to [Transifex](https://transifex.com/roundcube/roundcube-webmail) and register yourself as a Transifex user. In order to start translating, you have to become a member of the translation team for your language. To do so, choose your language from the list and then click "Join team" on the upper right part of the overview page. Your request will be proceeded as fast as possible.
 
 ## Documentation
 
