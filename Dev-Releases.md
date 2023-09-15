@@ -37,7 +37,7 @@ git push
 
 ## 2. Create Package
 
-### Major Relase
+### Major Release
 
 The steps to take are basically
 
@@ -66,7 +66,7 @@ gzip ./roundcubemail-patch-x.y.z.patch
  * Distribute patch on SourceForge
 
 
-## 2.1 Create "complete" package
+## 2.1. Create "complete" package
 
 Complete packages do not only contain the Roundcube sources but also have all dependencies
 resolved and packed into the tarball. These packages don't require an additional run of
@@ -78,7 +78,7 @@ To create such a release package, use the above mentioned [Makefile](https://gis
 make [GITBRANCH=release-x.y VERSION=x.y.z] complete
 ```
 
-## 2.2 Signing release packages
+## 2.2. Signing release packages
 
 The release tarballs are usually signed with GPG to provide a way for consumers to
 verify their authencity. The process is to create a detacted ascii-armored signature
