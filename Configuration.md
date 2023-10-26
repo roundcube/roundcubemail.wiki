@@ -44,13 +44,13 @@ For security reasons it's important that your Roundcube installation has its ver
 
 ### IMAP server connection
 
-`'default_host'`
+`'imap_host'`
 
 By default the login screen provides a text box where you need to enter the IMAP host which you want to connect to.
 This box can be hidden by setting one fixed IMAP host address:
 
 ```php
-$config['default_host'] = 'localhost';
+$config['imap_host'] = 'localhost';
 ```
 
 To use SSL/TLS connection, enter the hostname with prefix "ssl://" or "tls://"
@@ -58,13 +58,13 @@ To use SSL/TLS connection, enter the hostname with prefix "ssl://" or "tls://"
 And if you want a drop-down list like it's explained in the comments you need something like this:
 
 ```php
-$config['default_host'] = ['mail.example.com', 'webmail.example.com', 'ssl://mail.example.com:993'];
+$config['imap_host'] = ['mail.example.com', 'webmail.example.com', 'ssl://mail.example.com:993'];
 ```
 
 In order to show nice labels instead of the host names in the drop-down box write it this way:
 
 ```php
-$config['default_host'] = [
+$config['imap_host'] = [
   'mail.example.com' => 'Default Server',
   'webmail.example.com' => 'Webmail Server',
   'ssl://mail.example.com:993' => 'Secure Webmail Server'
@@ -88,7 +88,7 @@ It's set to "ISO-8859-1" for backward compatibility of Roundcube.
 `'username_domain'`
 
 Automatically add this domain to user names for login. Only needed for IMAP servers that require full email addresses for login.
-Specify an array with `'host' => 'domain'` values to support multiple hosts (from `default_host`):
+Specify an array with `'host' => 'domain'` values to support multiple hosts (from `imap_host`):
 
 ```php
 $config['username_domain'] = [
@@ -106,7 +106,7 @@ Sometimes hard to understand is the `'auto_create_user'` property. So here's a l
 
 For sending emails, Roundcube uses the SMTP protocol to submit a composed message via the "outgoing mail server". Similar to the IMAP connection, configuring the SMTP server is part of a minimal Roundcube setup.
 
-`'smtp_server'`
+`'smtp_host'`
 
 The SMTP server for outgoing messages. To use Implicit TLS, enter the hostname with prefix `ssl://`. To use STARTTLS, use prefix `tls://`.  
 The host name can contain placeholders which will be replaced as follows:
@@ -120,7 +120,7 @@ The host name can contain placeholders which will be replaced as follows:
 For example %n = mail.domain.tld, %t = domain.tld
 
 ```php
-$config['smtp_server'] = 'tls://%h';
+$config['smtp_host'] = 'tls://%h';
 ```
 
 `'smtp_user'`
