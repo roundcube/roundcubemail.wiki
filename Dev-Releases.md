@@ -21,76 +21,43 @@ git config branch.release-x.y.merge refs/heads/release-x.y
 git config branch.release-x.y.remote origin
 ```
 
-## 2. Create Package
+## 2. Create a package
 
-### Major Release
-
-The steps to take are basically
-
- * clone the release branch from GIT
- * compress the JavaScript and CSS files
- * remove test files and .git meta data
- * create package archive
- * distribute the release package on Github
-
-The process of creating the tarball is packed in a Makefile. Get it from [gist.github.com](https://gist.github.com/2725894#file-makefile) and execute
+The steps to take are basically the same for major and minor releases. You have to have all changes in the release branch. Make sure CI status is green there. Then you take the `Makefile` file from the branch you want to do a release from, and execute:
 ```
-    make [GITBRANCH=release-x.y VERSION=x.y.z] dependent framework
+make VERSION=x.y.z all
 ```
-This will produce a tarball named roundcubemail-x.y.tar.gz which can be distributed.
+This will produce tarballs named `roundcubemail-x.y.z.tar.gz`, `roundcube-framework-x.y.z.tar.gz`, `roundcubemail-x.y.z-complete.tar.gz` which can be distributed.
 
-### Minor Release or Hotfix
+## 3. Verifying release packages
 
- * commit changes to the existing release branch
- * repeat the packaging and distribution process
- * adjust naming in case of a hotfix or patch
- * supply a patch in addition: 
-```
-git diff <last-rev> > ./roundcubemail-patch-x.y.z.patch
-gzip ./roundcubemail-patch-x.y.z.patch
-```
- * Distribute patch on SourceForge
+There's many things that could go wrong in making the packages, so we need to verify them. This is a manual process.
 
+Hopefully the `make` command was successful and created the packages. First we take a look at the package contents. We look for missing or extra folders/files. We look at version numbers in a few places, we check if the file size makes sense. We check whether the css resources has been compiled, javascript files minified, etc.
 
-## 2.1. Create "complete" package
+Then we take the package, install and run it. We run the upgrade process too.
 
-Complete packages do not only contain the Roundcube sources but also have all dependencies
-resolved and packed into the tarball. These packages don't require an additional run of
-composer but represent a self-contained installation.
-
-To create such a release package, use the above mentioned [Makefile](https://gist.github.com/2725894#file-makefile) and execute
-
-```
-make [GITBRANCH=release-x.y VERSION=x.y.z] complete
-```
-
-## 2.2. Signing release packages
+## 4. Signing release packages
 
 The release tarballs are usually signed with GPG to provide a way for consumers to
-verify their authencity. The process is to create a detacted ascii-armored signature
-of the .tar.gz files. The Makefile already has a target for this action:
+verify their authenticity. The process is to create a detacted ascii-armored signature
+of the .tar.gz files. The `Makefile` already has a target for this action:
 ```
-make [GPGKEY=41C4F7D5] sign
+make VERSION=x.y.z GPGKEY=41C4F7D5 sign
 ```
 Also verify the signatures before publishing them:
 ```
-make verify
+make VERSION=x.y.z verify
 ```
 
-## 3. Tagging release in git
+## 5. Tagging release in git
 
-The differences between branches and tags are the following:
-
- * branch may be "patched" or "hotfixed"
- * a tag is just a snapshot and may not be altered
- * tags are signed with GPG
- * tags are the basis for publishing releases on Github
-
-Tags are to be signed with a GPG key. This can be the developers/release
-managers identity. So first, tell git which identity to use for signing:
+Tags are to be signed with a GPG key. This should be the developers/release
+managers identity. So first, tell your git which identity to use for signing:
 ```
-git config [--global] user.signingkey 41C4F7D5
+git config [--global] user.signingkey XXXXXXXX
 ```
+
 Then create a signed tag (with the `-s` option):
 ```
 git checkout release-x.y
@@ -98,9 +65,9 @@ git tag -s -a x.y.z -m "Tagging files for x.y.z"
 git push --tags
 ```
 
-## 4. Publishing the release files
+## 6. Publishing the release files
 
-The previously built release files are not published on Github under [releases](https://github.com/roundcube/roundcubemail/releases).
+Go to the [Releases](https://github.com/roundcube/roundcubemail/releases) page.
 Click the button "Draft a new release" and then select the previously created
 (signed) tag from the drop-down field.
 
@@ -108,15 +75,18 @@ Give a release title "Roundcube Webmail x.y.z" and write a short summary of the
 release and append the Changelog since the last release of that series.
 
 Then, upload the release tarballs along with the signature files.
-For beta versions, check the "This is a pre-release" box.
+For a beta and release candidate versions, check the "This is a pre-release" box.
 
 Finally, publish the release with a click on the according button.
 
+## 7. Announcements
 
-## 5. Announcements
+ * Update downloads page on roundcube.net (https://github.com/roundcube/roundcube.github.com/blob/master/_data/releases.json)
+ * Create a new post on the roundcube.net news feed (https://github.com/roundcube/roundcube.github.com/tree/master/_posts)
+ * Post notification to announce@, dev@ and users@ mailing lists
+ * Post on social media
 
- * Update downloads page on roundcube.net
- * Create a new post on the roundcube.net news feed
- * Post notification to announce@, dev@ and users@
- * Post on Twitter (@roundcube) and G+
- 
+For the Downloads page SHA sums of the release files are required. You can get them with:
+```
+make VERSION=x.y.z shasum
+```
