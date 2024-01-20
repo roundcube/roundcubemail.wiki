@@ -2,14 +2,6 @@
 
 How do we release a new version of Roundcube? This document aims to provide an answer.
 
-## Versioning
-
-Syntax: x.y.z
-
- * *x* = epic
- * *y* = major
- * *z* = minor
-
 ## 1. Creating a release branch
 
 This is what we do usually before a major release (i.e. after beta and release candidate). We create a new branch from the master branch.
