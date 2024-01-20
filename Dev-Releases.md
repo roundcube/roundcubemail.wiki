@@ -12,27 +12,13 @@ Syntax: x.y.z
 
 ## 1. Creating a release branch
 
- * Copy current master into a release branch
+This is what we do usually before a major release (i.e. after beta and release candidate). We create a new branch from the master branch.
 ```
 git checkout master
 git checkout -b release-x.y
 git push origin release-x.y
 git config branch.release-x.y.merge refs/heads/release-x.y
 git config branch.release-x.y.remote origin
-```
- * Remove development stuff:
-```
-git rm bin/dumpschema.sh bin/makedoc.sh tests
-```
- * edit `CHANGELOG`: Add a "RELEASE x.y.z" title
- * edit `README`: remove the UNSTABLE disclaimer
- * bump up version in `index.php`
- * bump up version in `program/include/iniset.php`
- * bump up version in `program/lib/Roundcube/bootstrap.php`
- * commit the changes
-```
-git commit -m "Remove development stuff and update versions"
-git push
 ```
 
 ## 2. Create Package
