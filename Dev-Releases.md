@@ -29,15 +29,15 @@ make VERSION=x.y.z all
 ```
 This will produce tarballs named `roundcubemail-x.y.z.tar.gz`, `roundcube-framework-x.y.z.tar.gz`, `roundcubemail-x.y.z-complete.tar.gz` which can be distributed.
 
-## 3. Verifying release packages
+## 3. Verifying the package
 
-There's many things that could go wrong in making the packages, so we need to verify them. This is a manual process.
+There's many things that could go wrong in making the package tarballs, so we need to verify them. This is a manual process.
 
 Hopefully the `make` command was successful and created the packages. First we take a look at the package contents. We look for missing or extra folders/files. We look at version numbers in a few places, we check if the file size makes sense. We check whether the css resources has been compiled, javascript files minified, etc.
 
 Then we take the package, install and run it. We run the upgrade process too.
 
-## 4. Signing release packages
+## 4. Signing the package
 
 The release tarballs are usually signed with GPG to provide a way for consumers to
 verify their authenticity. The process is to create a detacted ascii-armored signature
@@ -50,7 +50,7 @@ Also verify the signatures before publishing them:
 make VERSION=x.y.z verify
 ```
 
-## 5. Tagging release in git
+## 5. Tagging the release in git
 
 Tags are to be signed with a GPG key. This should be the developers/release
 managers identity. So first, tell your git which identity to use for signing:
@@ -65,7 +65,7 @@ git tag -s -a x.y.z -m "Tagging files for x.y.z"
 git push --tags
 ```
 
-## 6. Publishing the release files
+## 6. Publishing the package(s)
 
 Go to the [Releases](https://github.com/roundcube/roundcubemail/releases) page.
 Click the button "Draft a new release" and then select the previously created
