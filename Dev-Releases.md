@@ -13,7 +13,7 @@ git config branch.release-x.y.merge refs/heads/release-x.y
 git config branch.release-x.y.remote origin
 ```
 
-## 2. Create a package
+## 2. Creating the package(s)
 
 The steps to take are basically the same for major and minor releases. You have to have all changes in the release branch. Make sure CI status is green there. Then you take the `Makefile` file from the branch you want to do a release from, and execute:
 ```
@@ -21,7 +21,7 @@ make VERSION=x.y.z all
 ```
 This will produce tarballs named `roundcubemail-x.y.z.tar.gz`, `roundcube-framework-x.y.z.tar.gz`, `roundcubemail-x.y.z-complete.tar.gz` which can be distributed.
 
-## 3. Verifying the package
+## 3. Verifying the package(s)
 
 There's many things that could go wrong in making the package tarballs, so we need to verify them. This is a manual process.
 
@@ -29,7 +29,7 @@ Hopefully the `make` command was successful and created the packages. First we t
 
 Then we take the package, install and run it. We run the upgrade process too.
 
-## 4. Signing the package
+## 4. Signing the package(s)
 
 The release tarballs are usually signed with GPG to provide a way for consumers to
 verify their authenticity. The process is to create a detacted ascii-armored signature
