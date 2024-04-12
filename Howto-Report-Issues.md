@@ -23,9 +23,7 @@ Because development never stops and in order to ease the burden on us, we hereby
 
 ### Keeping your system up to date
 
-Roundcube is tested in current environments, so if for example your mailserver has not been updated in over a year, please do this *first* to confirm your issue.
-
-Mailserver issues are not the only thing to keep in mind - PHP updates are there for several reasons. Performance, security and features. We test against _recent_ version of PHP 5, so please update it first and confirm your issue.
+Roundcube is tested in current environments, so if for example your mailserver has not been updated in over a year, please do this *first* to confirm your issue. The same for PHP interpreter and other components.
 
 ### How to use the logs?
 
