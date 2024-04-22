@@ -42,5 +42,6 @@ Enter hostnames with prefix `ssl://` to use implicit TLS, or use prefix `tls://`
 By default, Roundcube will still show the classic login form with username/password fields with an additional button "Login via XXX". If OAuth shall be the only option to login at Roundcube, simply set `oauth_login_redirect` = true. This will immediately redirect to the `oauth_auth_uri` instead of displaying Roundcube's login screen.
 
 ## Troubleshooting
-
-Coming soon.
+### Authenticator error "insecure protocol"
+When running Roundcube in a docker container behind a reverse proxy, the authentication backend may return the error `Redirect URL is using an insecure protocol. http is only allowed for hosts with suffix localhost` when returning from the authentication page. Some OAuth2 backends, e.g. Authelia, refuse to redirect to unsecure sites, and Roundcube is not aware of being run via https since the reverse proxy takes care of it. 
+Solve by setting `$config['use_https'] = true;` in the config file
