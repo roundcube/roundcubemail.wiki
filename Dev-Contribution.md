@@ -2,7 +2,7 @@
 
 ## Contribute code
 
-If you're interested in contributing to the project, please subscribe to the [dev-mailing list](http://lists.roundcube.net/dev) first and join the discussion about ongoing development. Share your ideas and plans with us and prove your talent by submitting patches to the mailing list or attach them to the according tickets. Since we're on github now, you can also [fork](https://help.github.com/articles/fork-a-repo) our repository and submit pull requests for the changes you're made. To get familiar with our codebase, read the [Code Documentation](Dev-Docs/) and check out the latest copy from [github](/roundcube/roundcubemail). Please also read the [Development Guidelines](Dev-Guidelines) and make sure your code fits the requirements described there.
+If you're interested in contributing to the project, please subscribe to the [dev-mailing list](https://lists.roundcube.net/postorius/lists/dev.lists.roundcube.net/) first and join the discussion about ongoing development. Share your ideas and plans with us and prove your talent by submitting patches to the mailing list or attach them to the according tickets. Since we're on github now, you can also [fork](https://help.github.com/articles/fork-a-repo) our repository and submit pull requests for the changes you're made. To get familiar with our codebase, read the [Code Documentation](Dev-Docs/) and check out the latest copy from [github](/roundcube/roundcubemail). Please also read the [Development Guidelines](Dev-Guidelines) and make sure your code fits the requirements described there.
 
 ### Find a task
 Visit the [issue tracker](/roundcube/roundcubemail/issues) to see open tickets for the next release.
