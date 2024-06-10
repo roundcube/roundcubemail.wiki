@@ -1,6 +1,6 @@
 # Version 1.6
 * Initial release: 28 July 2022
-* PHP support: &gt;=7.3 &lt;=8.1
+* PHP support: &gt;=7.3 &lt;=8.3
 
 # Version 1.5
 * Initial release: 18 October 2021
