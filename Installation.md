@@ -19,7 +19,7 @@ To get started, you need to download Roundcube. The easiest way to get it is to 
 If you didn't download the "complete" package, 3rd party libraries still need to be installed or updated for your Roundcube installation. This is done using [Composer](https://getcomposer.org):
 
  1. Get composer from [getcomposer.org](https://getcomposer.org/download/)
- 2. Rename the `composer.json-dist` file into `composer.json`
+ 2. _(For v1.6 and below)_ Rename the `composer.json-dist` file into `composer.json`
  3. if you want to use LDAP address books, enable the LDAP libraries in your `composer.json` file by moving the items from "suggest" to the "require" section:  
 ```
 "require": {
@@ -81,7 +81,9 @@ As any other PHP application some of its aspects depend on PHP settings. You sho
 
 ### Configuring Roundcube
 
-After uploading the files point your browser to `http://url-to-roundcube/installer/` to start the install wizard.
+For v1.7 and above configure your HTTP server and point it to Roundcube's `public_html` directory. This is the document root.
+
+After uploading the files point your browser to `http://url-to-roundcube/installer.php` (for v1.6 and below the installer URL is `http://url-to-roundcube/installer/`) to start the install wizard.
 The first page shows some requirements, and when you click "START INSTALLATION", the installer checks if everything is there. In case you see some red *NOT OK* messages, you need to install or enable something. Follow the links or find out more by searching your web site for your server's operating system or http://www.php.net.
 
 Once your web server is ready to run Roundcube you can start creating the config files on the next step. Click "NEXT" to get there.
@@ -98,6 +100,8 @@ If there are no red *NOT OK* messages, you can also try to send a mail in order 
 Last but not least you have to remove the whole installer directory from the webserver. If this remains active it can expose the configuration including passwords.
 
 ### Protect your installation
+
+> Since v1.7 Roundcube uses `public_html` as its document root meaning directories such as `/config`, `/temp`, etc are not accessible without any additional configuration
 
 Access through your webserver to at least the following directories should be denied:
  * `/config`
@@ -127,6 +131,8 @@ Have fun with your new Roundcube installation!!
    If you're still having trouble after following the steps above, check out the [support page](http://roundcube.net/support) where you'll find information about our forum or the mailing list. We also answered some [Frequently Asked Questions](FAQ/) concerning Roundcube.
 
 ## Shell Scripts
+
+***Warning! These scripts may be out-of-date!***
 
 ### CentOS/RHEL
 
@@ -171,4 +177,4 @@ sed -i -e "s/^;date\.timezone =.*$/date\.timezone = 'UTC'/" /etc/php5/apache2/ph
 
 Run the script [debian_install_mysql.sh](https://gist.github.com/rcubetrac/cc85589b837d58680a86e7b5cbb09a4f#file-debian_install_mysql-sh)​, also available for postgresql: [debian_install_postgres.sh​](https://gist.github.com/rcubetrac/cc85589b837d58680a86e7b5cbb09a4f#file-debian_install_postgres-sh)
 
-Warning! These scripts may be out-of-date!
+                                          
