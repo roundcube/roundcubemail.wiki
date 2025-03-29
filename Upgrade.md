@@ -39,8 +39,7 @@ Follow the instructions you'll see in the shell. The script first copies all upd
 
 Instead of using that script you can execute the steps manually. Read the _Updating manually_ section of the [UPGRADING](https://github.com/roundcube/roundcubemail/blob/master/UPGRADING) file from the release package.
 
-If your web server's document root directory points to `public_html`, then the `/installer/` will not be available. For the database upgrade, let it point to the main roundcube directory.
- 
+_(For v1.6 and below)_ If your web server's document root directory points to `public_html`, then the `/installer/` will not be available. For the database upgrade, let it point to the main roundcube directory.
 
 ## Via FTP + Installer
 
@@ -70,7 +69,7 @@ Also copy the default config file and the mimetypes mapping:
 ### Run the installer
 
 Edit your Roundcube config (`config/config.inc.php`, or `config/main.inc.php` for versions < 1.0) and set `'enable_installer'` to true.
-Then open `http://<url-to-roundcube>/installer/` in your web browser and click "3. Test config"
+Then open `http://url-to-roundcube/installer.php` (for v1.6 and below the installer URL is `http://url-to-roundcube/installer/`) in your web browser and click "3. Test config"
 
 Follow the instructions on the screen to update your local config and the database schema.
 
@@ -85,7 +84,7 @@ With version 1.0 of Roundcube, the structure of the config files changed. The pr
 If you didn't download the "complete" package, 3rd party libraries still need to be installed or updated for your Roundcube installation. This is done using [Composer](https://getcomposer.org):
 
  1. Get composer from https://getcomposer.org/download/
- 2. Rename the `composer.json-dist` file into `composer.json`
+ 2. _(For v1.6 and below)_ Rename the `composer.json-dist` file into `composer.json`
  3. if you want to use LDAP address books, enable the LDAP libraries in your `composer.json` file by moving the items from "suggest" to the "require" section:
 ```
     "require": {
@@ -97,6 +96,10 @@ If you didn't download the "complete" package, 3rd party libraries still need to
  4. run `php composer.phar install --no-dev`
 
 Please note that this requires shell access to the webserver. If you don't have that, download the "complete" package and copy the `vendor` directory into the Roundcube installation directory. That already contains all the dependencies you'd otherwise install with Composer.
+
+## Updating to 1.7 or higher
+
+From Roundcube 1.7 you must configure your web server to use the `public_html` folder as the document root.
 
 ## Conclusion
 
