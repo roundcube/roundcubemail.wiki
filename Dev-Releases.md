@@ -82,3 +82,10 @@ For the Downloads page SHA sums of the release files are required. You can get t
 ```
 make VERSION=x.y.z shasum
 ```
+
+## 8. Adapt milestones
+
+Lastly, adapt the milestones of the repository:
+1. Create one for the next version.
+2. Move all open items from the milestone for the freshly released version to the newly created one.
+3. Close the milestone for the released version.
