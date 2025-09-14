@@ -42,7 +42,7 @@ bin/cssshrink.sh
 
 ```sh
 rm transifexpull.sh package2composer.sh importgettext.sh exportgettext.sh README.md INSTALL UPGRADING, LICENSE, CHANGELOG
-rm -rf tests/ public_html/ installer/ .git* .tx*
+rm -rf tests/ installer/ .git* .tx*
 ```
 
 #### 7. Download and configure [Composer](https://getcomposer.org)
