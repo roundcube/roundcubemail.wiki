@@ -65,7 +65,7 @@ If you'd like to contribute a patch, please fork our [git repository](https://gi
 
 ### Translations
 
-For translation updates or corrections please go directly to our [transifex.com](https://www.transifex.com/projects/p/roundcube-webmail/) page and correct them there. We'll periodically sync them back to our git repositories.
+For translation updates or corrections please go directly to our [transifex.com](https://explore.transifex.com/roundcube/roundcube-webmail/) page and correct them there. We'll periodically sync them back to our git repositories.
 
 
 ### Debugging Roundcube
