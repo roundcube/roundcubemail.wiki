@@ -79,6 +79,40 @@ As any other PHP application some of its aspects depend on PHP settings. You sho
 * Options that are not compatible with Roundcube: `zlib.output_compression=Off`, `suhosin.session.encrypt=Off`, `session.auto_start=Off`,
 * Options that control session behaviour: `session.gc_maxlifetime=21600`, `session.gc_divisor=500`, `session.gc_probability=1`.
 
+### HTTP Server
+
+Roundcube requires a HTTP server that supports PHP. Here's sample configuration for NGINX:
+```
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name roundcube.test;
+    root /var/www/roundcubemail/public_html;
+
+    ssl_certificate "/etc/ssl/certs/ssl-cert-snakeoil.pem";
+    ssl_certificate_key "/etc/ssl/certs/ssl-cert-snakeoil.key";
+    ssl_session_cache shared:SSL:1m;
+    ssl_session_timeout  10m;
+    ssl_ciphers PROFILE=SYSTEM;
+    ssl_prefer_server_ciphers on;.test
+
+    gzip on;
+    gzip_types text/plain text/css text/javascript text/less image/svg+xml image/x-icon;
+
+    index index.php;
+
+    location ~ \.php {
+        # this line is required when using use_secure_urls=true
+        rewrite "^/[a-zA-Z0-9]{16}/(.*)$" /$1;
+        include fastcgi_params;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_param SCRIPT_FILENAME    $document_root$fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+        fastcgi_pass php-fpm;
+    }
+}
+```
+
 ### Configuring Roundcube
 
 For v1.7 and above configure your HTTP server and point it to Roundcube's `public_html` directory. This is the document root.
