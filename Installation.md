@@ -81,7 +81,7 @@ As any other PHP application some of its aspects depend on PHP settings. You sho
 
 ### HTTP Server
 
-Roundcube requires a HTTP server that supports PHP. Here's sample configuration for NGINX:
+Roundcube requires a HTTP server that supports PHP. Here's a sample configuration for NGINX:
 ```
 server {
     listen 443 ssl;
@@ -101,12 +101,18 @@ server {
 
     index index.php;
 
+    location / {
+        # this block is required when using use_secure_urls=true
+        rewrite "^/[a-zA-Z0-9]{16}/(.*)$" /$1;
+    }
+
     location ~ \.php {
         # this line is required when using use_secure_urls=true
         rewrite "^/[a-zA-Z0-9]{16}/(.*)$" /$1;
         include fastcgi_params;
+        fastcgi_index  index.php;
         fastcgi_split_path_info ^(.+\.php)(/.+)$;
-        fastcgi_param SCRIPT_FILENAME    $document_root$fastcgi_script_name;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         fastcgi_param PATH_INFO $fastcgi_path_info;
         fastcgi_pass php-fpm;
     }
