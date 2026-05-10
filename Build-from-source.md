@@ -1,6 +1,6 @@
 # Build Roundcube from Source
 
-For detailed instructions please read the [Makefil](https://github.com/roundcube/roundcubemail/blob/master/Makefile)
+For detailed instructions please read the [Makefile](https://github.com/roundcube/roundcubemail/blob/master/Makefile)
 included with Roundcube. This page provides a quick guide only.
 
 Building Roundcube from source is pretty similar to [[Dev Releases]].  
