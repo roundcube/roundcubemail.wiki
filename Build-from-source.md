@@ -1,9 +1,11 @@
 # Build Roundcube from Source
 
-Building Roundcube from source is pretty similar to [[Dev Releases]].  
-Let's list the individual steps with a short description:
+For detailed instructions please read the [Makefil](https://github.com/roundcube/roundcubemail/blob/master/Makefile)
+included with Roundcube. This page provides a quick guide only.
 
-#### 1. Fetch the source from github
+Building Roundcube from source is pretty similar to [[Dev Releases]].  
+
+#### 1. Fetch the source from GitHub
 
 ```sh
 git clone git://github.com/roundcube/roundcubemail.git roundcubemail-git
@@ -13,13 +15,11 @@ git clone git://github.com/roundcube/roundcubemail.git roundcubemail-git
 
 ```sh
 cd roundcubemail-git
-git checkout tags/1.1.5
+git checkout tags/<Roundcube version>
 ```
-(check out whatever tag or branch you desire)
+e.g. `git checkout tags/1.6.15`
 
 #### 3. Install JavaScript dependencies
-
-(for git master and versions >= 1.3 only)
 
 ```sh
 bin/install-jsdeps.sh
@@ -39,9 +39,9 @@ bin/cssshrink.sh
 ```
 
 #### 6. Remove development stuff, installer and git files
-
+_For 1.6 and below only_
 ```sh
-rm transifexpull.sh package2composer.sh importgettext.sh exportgettext.sh README.md INSTALL UPGRADING, LICENSE, CHANGELOG
+rm bin/transifexpull.sh bin/importgettext.sh bin/exportgettext.sh README.md INSTALL UPGRADING, LICENSE, CHANGELOG
 rm -rf tests/ installer/ .git* .tx*
 ```
 
@@ -55,7 +55,7 @@ cp composer.json-dist composer.json
 #### 8. Optionally, add dependencies for LDAP modules in order to enable LDAP address books in Roundcube
 
 ```sh
-php /tmp/composer.phar require pear-pear.php.net/net_ldap2:~2.1.0 kolab/net_ldap3:dev-master --no-update
+php /tmp/composer.phar require kolab/net_ldap3:dev-master --no-update
 ```
 
 #### 9. Install PHP dependencies using Composer
