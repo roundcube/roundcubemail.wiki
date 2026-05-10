@@ -39,10 +39,13 @@ bin/cssshrink.sh
 ```
 
 #### 6. Remove development stuff, installer and git files
+```sh
+rm bin/transifexpull.sh bin/importgettext.sh bin/exportgettext.sh
+rm -rf tests/ installer/ .git* .tx*
+```
 _For 1.6 and below only_
 ```sh
-rm bin/transifexpull.sh bin/importgettext.sh bin/exportgettext.sh README.md INSTALL UPGRADING, LICENSE, CHANGELOG
-rm -rf tests/ installer/ .git* .tx*
+rm README.md INSTALL UPGRADING LICENSE CHANGELOG
 ```
 
 #### 7. Download and configure [Composer](https://getcomposer.org)
