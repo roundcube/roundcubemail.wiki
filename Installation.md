@@ -2,7 +2,7 @@
 
 ## Introduction
 
-So you've read up on what Roundcube is, and what it can do.  But of course, you can't really know if you like it or not, unless you install it and use it for yourself for a week or two.  This document will help guide you through a standard installation of Roundcube.  We recommend you read this guide to familiarize yourself with how to install Roundcube, but for those who just want to get up and going, there is a shell script at the bottom to automate the installation and have you running almost instantly.
+So you've read up on what Roundcube is, and what it can do.  But of course, you can't really know if you like it or not, unless you install it and use it for yourself for a week or two.  This document will help guide you through a standard installation of Roundcube.
 
 ### Other tutorials
 
@@ -30,12 +30,12 @@ If you didn't download the "complete" package, 3rd party libraries still need to
 ```  
   4. run `php composer.phar install --no-dev`
 
-You also have to download JavaScript dependencies by running `bin/install-jsdeps.sh` from Roundcube root directory.
-
 > Please note that this requires shell access to the webserver. If you don't have that,
 > download the "complete" package and copy the `vendor` directory into the Roundcube
 > installation directory. That already contains all the dependencies you'd otherwise
 > install with Composer.
+
+You also have to download JavaScript dependencies by running `bin/install-jsdeps.sh` from Roundcube root directory.
 
 ### Get it ready
 
@@ -170,52 +170,3 @@ Have fun with your new Roundcube installation!!
 
 *Other Issues*
    If you're still having trouble after following the steps above, check out the [support page](http://roundcube.net/support) where you'll find information about our forum or the mailing list. We also answered some [Frequently Asked Questions](FAQ/) concerning Roundcube.
-
-## Shell Scripts
-
-***Warning! These scripts may be out-of-date!***
-
-### CentOS/RHEL
-
-This shell script is written for CentOS/RHEL and assumes Apache is installed in a default way, with your MySQL, SMTP and IMAP servers running on the localhost. You will also need to install wget (yum install -y wget) if you haven't already.  Once the script is finished, you can access roundcube by `http://{your_web_server}/roundcube` or `http://{your_web_server}/webmail`.
-
-[centos_rhel_install.sh​](https://gist.github.com/rcubetrac/cc85589b837d58680a86e7b5cbb09a4f#file-centos_rhel_install-sh)
-
-### Debian
-
-This shell script is written for Debian with MySQL, SMTP and IMAP servers running on the localhost (SSL/TLS enabled and unauthenticated SMTP allowed from localhost). It will set up roundcube-1.3.0 in a virtual host accessible by `roundcube.yourdomain.tld`.
-
-The script will:
- * download and extract roundube-1.3.0
- * make /temp and /logs writable by the webserver
- * create an apache-site configuration (virtualhost)
- * create a mysql user and database
- * create a config.inc.php
- * remove the installer directory
- * create a cronjob to run /bin/cleandb.sh daily
- * enable apache modules 'deflate', 'expires' and 'headers'
-
-Install apache2:
-
-```
-# apt-get install apache2
-```
-Install php5:
-
-```
-# apt-get install php5 php-pear php5-mysql
-```
-Install mhp5-intl (as recommended in the installation instructions):
-
-```
-# apt-get install php5-intl
-```
-
-Set default time zone in php.ini (examples: `UTC`, `Europe/Paris`, or see the [PHP Manual](http://php.net/manual/en/timezones.php) for more):
-```
-sed -i -e "s/^;date\.timezone =.*$/date\.timezone = 'UTC'/" /etc/php5/apache2/php.ini
-```
-
-Run the script [debian_install_mysql.sh](https://gist.github.com/rcubetrac/cc85589b837d58680a86e7b5cbb09a4f#file-debian_install_mysql-sh)​, also available for postgresql: [debian_install_postgres.sh​](https://gist.github.com/rcubetrac/cc85589b837d58680a86e7b5cbb09a4f#file-debian_install_postgres-sh)
-
-                                          
