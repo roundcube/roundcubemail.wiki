@@ -71,6 +71,8 @@ For a beta and release candidate versions, check the "This is a pre-release" box
 
 Finally, publish the release with a click on the according button.
 
+Make a docker release by running [the update workflow](https://github.com/roundcube/roundcubemail-docker/actions/workflows/update-sh.yml) and merging the generated pull request.
+
 ## 7. Announcements
 
  * Update downloads page on roundcube.net (https://github.com/roundcube/roundcube.github.com/blob/master/_data/releases.json)
