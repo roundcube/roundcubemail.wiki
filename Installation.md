@@ -95,7 +95,7 @@ server {
     ssl_session_cache shared:SSL:1m;
     ssl_session_timeout  10m;
     ssl_ciphers PROFILE=SYSTEM;
-    ssl_prefer_server_ciphers on;.test
+    ssl_prefer_server_ciphers on;
 
     gzip on;
     gzip_types text/plain text/css text/javascript text/less image/svg+xml image/x-icon;
