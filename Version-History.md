@@ -1,3 +1,7 @@
+# Version 1.8
+* Initial release: TBC
+* PHP support: &gt;=8.1 &lt;=8.6
+
 # Version 1.7
 * Initial release: 10 May 2026
 * PHP support: &gt;=8.1 &lt;=8.5
