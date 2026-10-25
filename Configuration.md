@@ -46,7 +46,9 @@ For security reasons it's important that your Roundcube installation has its ver
 
 `'imap_host'`
 
-By default the login screen provides a text box where you need to enter the IMAP host which you want to connect to.
+Since version 1.8 `imap_host` is a required config parameter. IMAP host input on the login screen is no longer supported.
+
+Prior to version 1.8 the login screen provides a text box where you need to enter the IMAP host which you want to connect to.
 This box can be hidden by setting one fixed IMAP host address:
 
 ```php
